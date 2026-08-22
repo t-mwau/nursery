@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Konza Greens Tree Nursery - Premium tree seedlings propagating near Konza City, Kenya. Supporting environmental conservation, reforestation, and fruit farming." />
+    <title>Konza Greens Tree Nursery | Propagating a Greener Tomorrow</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Sticky Navigation -->
+    <header class="main-header">
+      <div class="container nav-container">
+        <a href="#home" class="logo">
+          <i data-lucide="trees" class="logo-icon-svg"></i>
+          <span class="logo-text">Konza <span class="accent-text">Greens</span></span>
+        </a>
+        <nav class="nav-menu" id="navMenu">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#catalogue" class="nav-link">Seedlings</a>
+          <a href="#resources" class="nav-link">Resources</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <button class="btn btn-primary btn-login" id="authNavBtn">
+            <i data-lucide="user"></i> Client Portal
+          </button>
+        </nav>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="hero-section">
+        <div class="container hero-container">
+          <div class="hero-content">
+            <span class="badge">Ulu Road, Opposite Tumaini Secondary School</span>
+            <h1>Propagating a Greener Tomorrow, Today</h1>
+            <p class="hero-lead">We propagate a wide range of premium, climate-resilient tree seedlings near Konza City, Kenya. Supporting sustainable reforestation, commercial timber woodlots, and profitable fruit farming.</p>
+            
+            <!-- Statistics Row (Horizontal layout) -->
+            <div class="hero-stats-row">
+              <div class="hero-stat-inline">
+                <span class="h-num" data-target="150000">0+</span>
+                <span class="h-label">Seedlings Raised</span>
+              </div>
+              <div class="hero-stat-inline">
+                <span class="h-num" data-target="50">0+</span>
+                <span class="h-label">Varieties</span>
+              </div>
+              <div class="hero-stat-inline">
+                <span class="h-num" data-target="99">0%</span>
+                <span class="h-label">Survival Rate</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#catalogue" class="btn btn-primary">Explore Catalogue</a>
+              <a href="#contact" class="btn btn-secondary">Location & Contacts</a>
+            </div>
+          </div>
+          
+          <!-- Hero Interactive Sign Up & Login Panel -->
+          <div class="hero-auth-card" id="heroAuthCard">
+            <div class="hero-auth-tabs" id="heroAuthTabs">
+              <button class="hero-auth-tab active" data-hero-tab="signup">Create Account</button>
+              <button class="hero-auth-tab" data-hero-tab="login">Login</button>
+            </div>
+            
+            <div class="hero-auth-body">
+              <!-- SignUp Form -->
+              <form id="heroSignupForm" class="hero-auth-form active">
+                <h4>Sign Up</h4>
+                <p class="hero-auth-sub">Access seedling trackers and planting tips.</p>
+                <div class="form-group">
+                  <label for="heroSignUpName">Full Name</label>
+                  <input type="text" id="heroSignUpName" required placeholder="Jane Doe" />
+                </div>
+                <div class="form-group">
+                  <label for="heroSignUpEmail">Email Address</label>
+                  <input type="email" id="heroSignUpEmail" required placeholder="jane@example.com" />
+                </div>
+                <div class="form-group">
+                  <label for="heroSignUpPassword">Password</label>
+                  <input type="password" id="heroSignUpPassword" required placeholder="••••••••" />
+                </div>
+                <div class="form-group">
+                  <label for="heroSignUpConfirmPassword">Confirm Password</label>
+                  <input type="password" id="heroSignUpConfirmPassword" required placeholder="••••••••" />
+                  <span class="error-msg" id="heroConfirmPasswordError">Passwords do not match.</span>
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Create Account</button>
+              </form>
+
+              <!-- Login Form -->
+              <form id="heroLoginForm" class="hero-auth-form">
+                <h4>Welcome Back</h4>
+                <p class="hero-auth-sub">Log in to view your orders and inquiries.</p>
+                <div class="form-group">
+                  <label for="heroLoginEmail">Email Address</label>
+                  <input type="email" id="heroLoginEmail" required placeholder="farmer@gmail.com" />
+                </div>
+                <div class="form-group">
+                  <label for="heroLoginPassword">Password</label>
+                  <input type="password" id="heroLoginPassword" required placeholder="••••••••" />
+                </div>
+                <button type="submit" class="btn btn-primary w-full">Access Portal</button>
+              </form>
+
+              <!-- Dashboard View (Initially Hidden) -->
+              <div id="heroDashboardView" class="hero-auth-dashboard">
+                <h4>Portal Dashboard</h4>
+                <p class="hero-dashboard-welcome">Welcome back, <strong id="heroDashClientName">Farmer</strong>!</p>
+                
+                <div class="hero-dash-metrics">
+                  <div class="hero-dash-metric">
+                    <span class="h-metric-val" id="heroDashInquiries">0</span>
+                    <span class="h-metric-lbl">Inquiries</span>
+                  </div>
+                  <div class="hero-dash-metric">
+                    <span class="h-metric-val" id="heroDashOffset">0 kg</span>
+                    <span class="h-metric-lbl">CO₂ Offset</span>
+                  </div>
+                </div>
+
+                <div class="hero-dash-actions">
+                  <a href="https://www.google.com/maps/dir/?api=1&destination=-1.74567,37.19832" target="_blank" rel="noopener" class="btn btn-primary btn-sm w-full text-center">
+                    Get Directions &rarr;
+                  </a>
+                  <button id="heroLogoutBtn" class="btn btn-outline btn-sm w-full">Logout</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="about-section section-padding">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Who We Are</span>
+            <h2>Rooted in Environmental Science & Excellence</h2>
+            <div class="section-divider"></div>
+          </div>
+          
+          <div class="about-grid">
+            <div class="about-text">
+              <h3>Our Story & Mission</h3>
+              <p>Located along the Kautandini–Ulu Road near Konza City, Konza Greens is a modern tree seedling propagation center dedicated to restoring Kenya's canopy cover. Our primary mission is to leverage environmental science to cultivate healthy, disease-free, and high-survival-rate seedlings that support both conservationists and commercial growers.</p>
+              
+              <div class="features-list">
+                <div class="feature-item">
+                  <div class="feature-icon"><i data-lucide="award"></i></div>
+                  <div class="feature-info">
+                    <h4>Scientific Propagation</h4>
+                    <p>We optimize root structures, soil media inoculants, and hardening-off processes to ensure maximum field survival.</p>
+                  </div>
+                </div>
+                <div class="feature-item">
+                  <div class="feature-icon"><i data-lucide="globe"></i></div>
+                  <div class="feature-info">
+                    <h4>Climate Resilience Focus</h4>
+                    <p>Propagating species highly adapted to semi-arid ecosystems (ASALs) and high-production agricultural zones alike.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="about-visual">
+              <div class="visual-stack">
+                <div class="visual-card main-visual">
+                  <div class="icon-circle"><i data-lucide="microscope"></i></div>
+                  <h4>Environmental Science focus</h4>
+                  <p>Advancing ecological conservation through rigorous seed sourcing and propagation techniques.</p>
+                </div>
+                <div class="visual-card secondary-visual">
+                  <span class="large-num">10+</span>
+                  <span class="label">Years Combined Forestry Experience</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="services-section section-padding bg-light">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">What We Offer</span>
+            <h2>Our Specialized Forestry Services</h2>
+            <div class="section-divider"></div>
+          </div>
+          
+          <div class="services-grid">
+            <div class="service-card">
+              <div class="service-icon"><i data-lucide="sprout"></i></div>
+              <h3>Seedling Propagation</h3>
+              <p>Scientific growing of indigenous, exotic timber, agroforestry, windbreak, and grafted fruit seedlings from certified seeds.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon"><i data-lucide="badge-dollar-sign"></i></div>
+              <h3>Seedling Sales</h3>
+              <p>Affordable retail and bulk pricing packages tailored for individual farm setups, corporate greening, and community groups.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon"><i data-lucide="book-open"></i></div>
+              <h3>Tree Planting Guidance</h3>
+              <p>On-site mapping, soil preparation analysis, spacing formulas, and planting techniques to assure seedling performance.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon"><i data-lucide="heart-pulse"></i></div>
+              <h3>Tree-Care Consultation</h3>
+              <p>Expert diagnostic visits, pest and disease mitigation plans, organic fertilization formulas, and pruning regimens.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon"><i data-lucide="trees"></i></div>
+              <h3>Reforestation & Landscaping</h3>
+              <p>End-to-end site restoration, carbon-sink design, commercial woodlot planning, and premium eco-friendly landscaping layout.</p>
+            </div>
+            <div class="service-card">
+              <div class="service-icon"><i data-lucide="truck"></i></div>
+              <h3>Bulk Seedling Inquiries</h3>
+              <p>Tailored contract propagation, specialized packaging, and transport logistics support for massive countrywide greening projects.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Catalogue Section -->
+      <section id="catalogue" class="catalogue-section section-padding">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Interactive Catalogue</span>
+            <h2>Find Your Perfect Seedlings</h2>
+            <p class="catalogue-location">Propagated locally along Kautandini–Ulu Road, opposite Tumaini Secondary School, Konza, Kenya.</p>
+            <div class="section-divider"></div>
+          </div>
+
+          <!-- Filters & Search Bar -->
+          <div class="filter-controls">
+            <div class="search-box">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="catalogueSearch" placeholder="Search seedlings (e.g. Avocado, Cypress...)" />
+            </div>
+            <div class="filter-buttons" id="filterBtnGroup">
+              <button class="filter-btn active" data-filter="all">All Species</button>
+              <button class="filter-btn" data-filter="Agroforestry">Agroforestry</button>
+              <button class="filter-btn" data-filter="Timber / Windbreak">Timber / Hedges</button>
+              <button class="filter-btn" data-filter="Fruit Trees">Fruit Trees</button>
+              <button class="filter-btn" data-filter="Indigenous / Conservation">Conservation</button>
+            </div>
+          </div>
+
+          <!-- Catalogue Seedlings Grid -->
+          <div class="seedlings-grid" id="seedlingsGrid">
+            <!-- Dynamically populated via JS -->
+            <div class="loading-state">
+              <span class="spinner"></span>
+              <p>Loading seedlings database...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seedling Details Modal -->
+      <div class="modal" id="seedlingModal" role="dialog" aria-hidden="true">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+          <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+          <div class="modal-body" id="modalContent">
+            <!-- Populated on click -->
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion & Resources Section -->
+      <section id="resources" class="resources-section section-padding bg-light">
+        <div class="container">
+          <div class="resources-grid">
+            <!-- Resources Column -->
+            <div class="guides-column">
+              <div class="section-header align-left">
+                <span class="section-tag">Knowledge Hub</span>
+                <h2>Tree Planting & Care Guides</h2>
+                <div class="section-divider"></div>
+              </div>
+              
+              <div class="guides-accordion">
+                <div class="guide-item active">
+                  <button class="guide-header">
+                    <span>1. Seedling Selection & Site Prep</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="guide-content">
+                    <p>Match the tree to your local climate and soil type. For drier semi-arid areas, choose drought-resilient trees such as Yellow Acacia, Casuarina, or Moringa. Prepare a planting hole measuring 2ft wide by 2ft deep to loose the soil surrounding the root zone, mixing the topsoil with well-rotted organic manure.</p>
+                  </div>
+                </div>
+
+                <div class="guide-item">
+                  <button class="guide-header">
+                    <span>2. Correct Planting & Transplanting Guide</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="guide-content">
+                    <p>Carefully slice or peel off the polythene propagation tube before planting. Do not disturb the root ball root mass. Place the seedling level with the surrounding ground, backfill the soil firmly, and construct a shallow water-holding basin around the base to harvest rain.</p>
+                  </div>
+                </div>
+
+                <div class="guide-item">
+                  <button class="guide-header">
+                    <span>3. Watering, Mulching & Weeding Tips</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="guide-content">
+                    <p>Water deeply early in the morning or late in the evening. Newly transplanted seedlings require 5-10 liters of water twice a week in the dry season. Apply a thick layer of organic mulch (dry grass or leaves) around the base, keeping it 3 inches away from the trunk to suppress weeds and conserve soil moisture.</p>
+                  </div>
+                </div>
+
+                <div class="guide-item">
+                  <button class="guide-header">
+                    <span>4. Ecological & Soil Conservation Resources</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="guide-content">
+                    <p>Incorporate nitrogen-fixing species like Acacia or Sesbania to naturally boost agricultural yields. Plant vetiver grass or build check-dams on slopes along with root-binding species such as Giant Bamboo to prevent runoff and conserve the local watershed.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ Column -->
+            <div class="faq-column">
+              <div class="section-header align-left">
+                <span class="section-tag">Common Inquiries</span>
+                <h2>Frequently Asked Questions</h2>
+                <div class="section-divider"></div>
+              </div>
+              
+              <div class="faq-accordion">
+                <div class="faq-item">
+                  <button class="faq-header">
+                    <span>Do you offer bulk delivery services?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-content">
+                    <p>Yes, we coordinate transport logistics for bulk seedling orders (above 1,000 units) to any location in Kenya, ensuring seedlings remain shaded and watered during transit.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-header">
+                    <span>Where is Konza Greens located?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-content">
+                    <p>We are situated along the Kautandini–Ulu Road, near Konza City, Kenya. We are directly opposite Tumaini Secondary School, just before reaching Petrol City.</p>
+                  </div>
+                </div>
+
+                <div class="faq-item">
+                  <button class="faq-header">
+                    <span>Are your fruit trees grafted?</span>
+                    <i data-lucide="chevron-down"></i>
+                  </button>
+                  <div class="faq-content">
+                    <p>Yes! Our fruit tree seedlings, including Hass Avocados, Mangoes (Tommy/Kent), and Macadamia are professionally grafted to ensure early maturation (within 2-3 years) and high yields.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section id="gallery" class="gallery-section section-padding">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Visual Showcase</span>
+            <h2>Our Nursery in Action</h2>
+            <div class="section-divider"></div>
+          </div>
+
+          <div class="gallery-grid">
+            <div class="gallery-item" data-image="./hero.jpg" data-caption="Seedling propagation beds along Ulu Road, opposite Tumaini Secondary School, Konza.">
+              <img src="./hero.jpg" alt="Nursery Beds" loading="lazy">
+              <div class="gallery-overlay">
+                <i data-lucide="zoom-in"></i>
+                <span>Nursery Beds</span>
+              </div>
+            </div>
+            
+            <div class="gallery-item" data-image="./visit_students.jpg" data-caption="High school students learning scientific seedling propagation during a school site visit.">
+              <img src="./visit_students.jpg" alt="Students Site Visit" loading="lazy">
+              <div class="gallery-overlay">
+                <i data-lucide="zoom-in"></i>
+                <span>Students Site Visit</span>
+              </div>
+            </div>
+
+            <div class="gallery-item" data-image="./visit_community.jpg" data-caption="Local community members and farmers attending our sustainable agriculture workshop.">
+              <img src="./visit_community.jpg" alt="Community Workshop" loading="lazy">
+              <div class="gallery-overlay">
+                <i data-lucide="zoom-in"></i>
+                <span>Community Workshop</span>
+              </div>
+            </div>
+            
+            <div class="gallery-item" data-image="./propagation_work.jpg" data-caption="Grafted fruit tree seedlings showing visible rootstock and grafting joints.">
+              <img src="./propagation_work.jpg" alt="Grafted Seedlings" loading="lazy">
+              <div class="gallery-overlay">
+                <i data-lucide="zoom-in"></i>
+                <span>Grafting Detail</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lightbox Viewer Modal -->
+      <div class="lightbox" id="lightboxModal" role="dialog" aria-hidden="true">
+        <span class="lightbox-close" id="lightboxCloseBtn">&times;</span>
+        <img class="lightbox-content" id="lightboxImage" alt="Enlarged view">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+      </div>
+
+      <!-- AI Tree Assistant Section -->
+      <section id="ai-assistant" class="ai-assistant-section section-padding bg-dark text-white">
+        <div class="container">
+          <div class="ai-assistant-grid">
+            <div class="ai-intro">
+              <span class="badge accent-badge">AI Assistant</span>
+              <h2>Ask the Konza Greens AI Arborist</h2>
+              <p>Have questions about tree planting, caring for your seedlings, or selection? Type in your queries below to receive instant botanical and agricultural assistance.</p>
+              
+              <div class="suggested-questions">
+                <p class="suggestions-label">Suggested Questions:</p>
+                <div class="suggestions-flex">
+                  <button class="suggest-btn">Which trees grow fastest in dry areas like Konza?</button>
+                  <button class="suggest-btn">How often should I water avocado seedlings?</button>
+                  <button class="suggest-btn">Which tree is best for a dense security hedge?</button>
+                  <button class="suggest-btn">How do I prepare the soil for planting fruits?</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chatbot Box -->
+            <div class="chatbot-container">
+              <div class="chatbot-header">
+                <div class="bot-avatar"><i data-lucide="bot" class="bot-icon"></i></div>
+                <div class="bot-info">
+                  <h4>AI Tree Assistant</h4>
+                  <span class="status-online"><span class="dot"></span> Online</span>
+                </div>
+              </div>
+              <div class="chatbot-messages" id="chatMessages">
+                <div class="message bot-message">
+                  <p>Welcome to the Konza Greens AI Arborist. Please ask your questions regarding tree species selection, planting methods, spacing guidelines, or seedling care.</p>
+                </div>
+              </div>
+              <form class="chatbot-input-area" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Type a message about tree care..." required />
+                <button type="submit" class="btn btn-primary chat-send-btn" aria-label="Send message">
+                  <i data-lucide="send"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location & Contacts -->
+      <section id="contact" class="contact-section section-padding">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-tag">Get in Touch</span>
+            <h2>Find Us & Get in Touch</h2>
+            <div class="section-divider"></div>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Contact details & form -->
+            <div class="contact-details">
+              <div class="contact-info-list">
+                <div class="info-card">
+                  <div class="info-icon"><i data-lucide="map-pin"></i></div>
+                  <div class="info-content">
+                    <h4>Location</h4>
+                    <p>Along Kautandini–Ulu Road, near Konza City, Kenya. Directly opposite Tumaini Secondary School (before Petrol City).</p>
+                  </div>
+                </div>
+
+                <div class="info-card">
+                  <div class="info-icon"><i data-lucide="phone"></i></div>
+                  <div class="info-content">
+                    <h4>Phone & WhatsApp</h4>
+                    <p><a href="tel:+254728606840" class="hover-link">+254 728 606 840</a></p>
+                  </div>
+                </div>
+
+                <div class="info-card">
+                  <div class="info-icon"><i data-lucide="mail"></i></div>
+                  <div class="info-content">
+                    <h4>Email</h4>
+                    <p><a href="mailto:konzagreens@gmail.com" class="hover-link">konzagreens@gmail.com</a></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Inquiry form -->
+              <form class="inquiry-form" id="contactForm">
+                <h3>Send Us an Inquiry</h3>
+                <div class="form-group">
+                  <label for="clientName">Full Name</label>
+                  <input type="text" id="clientName" required placeholder="Jane Doe" />
+                  <span class="error-msg" id="nameError">Please enter your name.</span>
+                </div>
+                <div class="form-group">
+                  <label for="clientEmail">Email Address</label>
+                  <input type="email" id="clientEmail" required placeholder="jane@example.com" />
+                  <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+                </div>
+                <div class="form-group">
+                  <label for="clientMessage">Message / Seedling Inquiry</label>
+                  <textarea id="clientMessage" rows="4" required placeholder="Inquire about seedling prices, bulk discounts, or planting consultations..."></textarea>
+                  <span class="error-msg" id="msgError">Please enter your message.</span>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Submit Form</button>
+                  <button type="button" class="btn btn-whatsapp" id="whatsappDirectBtn">
+                    <i data-lucide="message-square"></i> Chat on WhatsApp
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Map Column -->
+            <div class="map-column">
+              <div class="map-card">
+                <div class="map-header">
+                  <h4>Map Location</h4>
+                  <p>Along Kautandini–Ulu Road, Opposite Tumaini Secondary School</p>
+                </div>
+                <div class="map-body map-body-embed" id="mapContainer">
+                  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.3582458428255!2d37.19832!3d-1.74567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f7d6a50b73c4f%3A0xe54e601550c6d7ff!2sTumaini%20Secondary%20School!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske" title="Konza Greens nursery location map" width="100%" height="100%" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Client Portal Modal (Login/Signup & Dashboard) -->
+    <div class="modal" id="authModal" role="dialog" aria-hidden="true">
+      <div class="modal-overlay"></div>
+      <div class="modal-container auth-modal-container">
+        <button class="modal-close" id="authModalCloseBtn" aria-label="Close portal">&times;</button>
+        
+        <!-- Tab navigation -->
+        <div class="auth-tabs" id="authTabsHeader">
+          <button class="auth-tab active" data-tab="login">Login</button>
+          <button class="auth-tab" data-tab="signup">Sign Up</button>
+        </div>
+
+        <div class="auth-body">
+          <!-- Login panel -->
+          <div class="auth-panel active" id="loginPanel">
+            <form id="loginForm">
+              <h3>Welcome Back</h3>
+              <p>Log in to access your customer dashboard and track seedling orders.</p>
+              <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" required placeholder="farmer@gmail.com" />
+              </div>
+              <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required placeholder="••••••••" />
+              </div>
+              <button type="submit" class="btn btn-primary w-full">Access Dashboard</button>
+            </form>
+          </div>
+
+          <!-- Signup panel -->
+          <div class="auth-panel" id="signupPanel">
+            <form id="signupForm">
+              <h3>Create Your Account</h3>
+              <p>Join the Konza Greens farming community to get planting advice and order seedlings.</p>
+              <div class="form-group">
+                <label for="signUpName">Full Name</label>
+                <input type="text" id="signUpName" required placeholder="Jane Doe" />
+              </div>
+              <div class="form-group">
+                <label for="signUpEmail">Email Address</label>
+                <input type="email" id="signUpEmail" required placeholder="jane@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="signUpPassword">Password</label>
+                <input type="password" id="signUpPassword" required placeholder="••••••••" />
+              </div>
+              <button type="submit" class="btn btn-primary w-full">Sign Up</button>
+            </form>
+          </div>
+
+          <!-- Dashboard panel (Initially hidden, shown when authenticated) -->
+          <div class="auth-panel" id="dashboardPanel">
+            <div class="dashboard-header-block">
+              <h3>Customer Dashboard</h3>
+              <button class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+            </div>
+            
+            <p>Welcome back, <strong id="dashClientName">Farmer</strong>! Here is your seedling inquiry profile and ecological impact report.</p>
+            
+            <!-- Dashboard Stats -->
+            <div class="dash-stats-grid">
+              <div class="dash-stat">
+                <span class="dash-stat-val" id="dashInquiriesCount">0</span>
+                <span class="dash-stat-lbl">Inquiries Sent</span>
+              </div>
+              <div class="dash-stat">
+                <span class="dash-stat-val">Level 1</span>
+                <span class="dash-stat-lbl">Greener Citizen</span>
+              </div>
+              <div class="dash-stat">
+                <span class="dash-stat-val" id="dashCo2Saved">0 kg</span>
+                <span class="dash-stat-lbl">CO₂ Offset Potential</span>
+              </div>
+            </div>
+
+            <!-- Dashboard sections -->
+            <div class="dash-content-block">
+              <h4>Your Seedling Inquiries</h4>
+              <div id="dashInquiriesList">
+                <p class="text-muted">You haven't submitted any seedling inquiries yet. Search our catalogue and click 'Ask about availability'.</p>
+              </div>
+            </div>
+
+            <div class="dash-content-block">
+              <h4>Personalized Care Tips</h4>
+              <div class="care-tip-box">
+                <h5>Monsoon Spacing Tip</h5>
+                <p>For Timber woodlots (Cypress/Eucalyptus), ensure a spacing of at least 2.5m x 2.5m for straight trunks and easier thinning later.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <h4>Konza Greens</h4>
+          <p>Propagating healthy tree seedlings to boost Kenya's forest cover and support agroforestry and commercial timber cultivation.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Navigation</h5>
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#catalogue">Seedling Catalogue</a>
+          <a href="#resources">Resources & Care Guides</a>
+        </div>
+        <div class="footer-hours">
+          <h5>Nursery Hours</h5>
+          <p>Monday – Saturday: 7:00 AM – 6:00 PM</p>
+          <p>Sunday: Closed (Available for emergency bookings)</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2026 Konza Greens Tree Nursery. Near Konza City, Kenya. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
